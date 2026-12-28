@@ -125,3 +125,8 @@ footer{padding-bottom:30px}
 @media(max-width:900px){.review-carousel{padding:28px}.review-slide blockquote p{font-size:21px}.review-navigation .carousel-button{padding:11px}.review-dots .carousel-dot{width:25px}}
 @media(max-width:640px){.review-carousel{padding:26px 20px}.review-slides{min-height:245px}.review-slide blockquote p{font-size:21px}.review-author{justify-content:center}.review-navigation{gap:0}.review-navigation .carousel-button{font-size:13px;padding:10px}.review-dots .carousel-dot{width:25px}.review-playback{margin-top:10px}.reviews-copy .reviews-source{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.review-slide{animation:none}}
+
+/* Portrait supplied by the clinic: keep the doctor and his hands fully framed. */
+.hero-doctor{max-width:460px;margin-left:auto}
+.hero-doctor img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#eaf1f6}
+@media(max-width:640px){.hero-doctor{max-width:100%;margin-left:auto;margin-right:auto}.hero-doctor img{height:auto;aspect-ratio:4/5;object-fit:contain}}

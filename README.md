@@ -34,7 +34,7 @@ Horários fornecidos pelo proprietário: segunda a sexta, 08:00–18:00; sábado
 
 O carrossel apresenta uma seleção manual de avaliações públicas, com o nome dos autores e atribuição ao Google. A nota geral e o total de avaliações não são exibidos.
 
-As fotografias atuais são ilustrações geradas por IA e estão identificadas na página. Quando as fotos reais forem fornecidas e autorizadas, substituir o destaque inicial (`.hero-photo`) e as fotos correspondentes dos serviços. O destaque usa por enquanto `dist/assets/servico-consultas.jpg`.
+O destaque inicial usa a fotografia do médico veterinário e proprietário enviada pelo usuário, com remoção da arte promocional e tratamento de nitidez por edição de imagem. Arquivo: `dist/assets/dr-proprietario-vetic.jpg`. O recurso /cleanfly não estava disponível; o tratamento foi feito pela ferramenta de edição de imagem. As fotos dos serviços permanecem ilustrações geradas por IA, identificadas na página.
 
 ## Avaliações em carrossel
 
