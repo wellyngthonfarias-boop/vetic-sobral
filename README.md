@@ -39,3 +39,12 @@ O destaque inicial usa a fotografia do médico veterinário e proprietário envi
 ## Avaliações em carrossel
 
 O carrossel apresenta uma seleção de quatro avaliações reais consultadas no Google Maps em 28/12/2026. A fonte e os textos selecionados estão documentados em `reviews-source.json`. Os comentários avançam a cada 6,5 segundos quando o carrossel está visível; a reprodução pausa durante interação e respeita a preferência por movimento reduzido. A atualização do conteúdo das avaliações é manual.
+
+## Componentes de interface
+
+- Modal nativo em “Informações da clínica”, com horários, endereço e contato; fecha pelo botão, Escape ou clique no fundo.
+- Toast de confirmação ao copiar endereço ou telefone, com tratamento para falha de permissão da área de transferência.
+- Skeleton nas seis fotos durante o carregamento real, sem atraso artificial, e mensagem alternativa em caso de erro.
+- Tooltips nos controles dos carrosséis e nas ações de copiar, acessíveis por foco de teclado e dispensáveis com Escape.
+
+Os carrosséis pausam enquanto o modal está aberto. As preferências de movimento reduzido são respeitadas.

@@ -133,3 +133,40 @@ footer{padding-bottom:30px}
 
 .service-playback{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px;color:var(--muted);font-size:13px;line-height:1.5}
 @media(max-width:640px){.service-playback{flex-direction:column;gap:0;margin-top:14px}.service-playback .review-toggle{padding:8px}}
+
+/* Image skeletons appear only while their real image is loading. */
+.image-frame{position:relative;overflow:hidden;min-width:0;background:#e9f2f8}
+.service-slide>.image-frame{align-self:stretch;min-height:360px}
+.image-skeleton{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,#e1edf5 20%,#f5faff 45%,#e1edf5 70%);background-size:220% 100%;animation:skeleton-shimmer 1.6s linear infinite}
+.image-skeleton[hidden]{display:none}
+.image-frame.is-loading>img{opacity:0}
+.image-frame.is-error>img{visibility:hidden}
+.image-error{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted);font-size:16px;line-height:1.6;margin:0}
+@keyframes skeleton-shimmer{from{background-position:150% 0}to{background-position:-70% 0}}
+.clinic-info-link{display:inline-flex;align-items:center;min-height:44px;color:#0675ae;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.copy-address{appearance:none;background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;font:inherit;font-size:14px;color:#0675ae;text-decoration:underline;text-underline-offset:4px}
+.location-copy>.copy-address{display:block;margin-top:8px}
+.contact-dialog{width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 40px);padding:0;border:1px solid #dce9f3;border-radius:22px;color:var(--ink);background:#fff;box-shadow:0 20px 80px #07346738;overflow:auto;overscroll-behavior:contain}
+.contact-dialog::backdrop{background:#061d3ecc;backdrop-filter:blur(4px)}
+.dialog-content{padding:40px;position:relative}
+.dialog-close{position:absolute;right:14px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--pale);font:inherit;font-size:28px;color:var(--navy);cursor:pointer}
+.dialog-content>.eyebrow{padding-right:28px;font-size:11px;margin-bottom:18px}
+.dialog-content h2{font-size:30px;line-height:1.2}
+.dialog-content>p:not(.eyebrow){font-size:16px;line-height:1.7;color:var(--muted);margin:18px 0 24px}
+.dialog-detail{border-top:1px solid #dfebf4;padding:20px 0}
+.dialog-detail strong{font-size:16px}
+.dialog-detail p{font-size:15px;line-height:1.8;color:var(--muted);margin:10px 0 0}
+.dialog-detail small{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin-top:10px}
+.dialog-detail .copy-address{padding-bottom:0}
+.dialog-actions{display:flex;gap:12px;flex-wrap:wrap}
+.dialog-actions .button{flex:1;font-size:14px;padding:16px 12px;white-space:nowrap}
+.secondary{font:inherit;color:var(--navy);background:white;border:1px solid #cbdce9;cursor:pointer}
+body:has(.contact-dialog[open]){overflow:hidden}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:18px;padding:14px 16px 14px 22px;background:var(--navy);color:white;border:1px solid #ffffff44;border-radius:12px;box-shadow:0 6px 30px #07346735;z-index:80;text-align:left}
+.toast[hidden]{display:none}
+.toast p{margin:0;font-size:15px;line-height:1.5}
+.toast button{flex-shrink:0;width:40px;height:40px;border:0;border-radius:8px;background:#ffffff18;color:white;font:inherit;font-size:24px;cursor:pointer}
+.site-tooltip{position:fixed;z-index:100;max-width:min(260px,calc(100vw - 24px));padding:9px 12px;border-radius:7px;background:#102d4c;color:white;box-shadow:0 4px 14px #07346722;font-size:13px;line-height:1.5;text-align:center}
+.site-tooltip[hidden]{display:none}
+@media(max-width:640px){.service-slide>.image-frame{min-height:0}.dialog-content{padding:36px 24px 28px}.dialog-content h2{font-size:27px}.dialog-content>.eyebrow{padding-right:24px;letter-spacing:1px}.dialog-actions{flex-direction:column}.location-copy>.copy-address{margin-left:auto;margin-right:auto}.toast{bottom:calc(16px + env(safe-area-inset-bottom,0px));gap:10px;padding:12px 12px 12px 18px;width:calc(100% - 32px)}.dialog-detail .copy-address{margin-left:auto;margin-right:auto}}
+@media(prefers-reduced-motion:reduce){.image-skeleton{animation:none;background:#e1edf5}}
