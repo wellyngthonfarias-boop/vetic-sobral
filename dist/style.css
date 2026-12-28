@@ -199,3 +199,25 @@ body:has(.contact-dialog[open]){overflow:hidden}
 .sticky-booking{background:#fff;color:var(--navy);border-color:#b7d5e9;box-shadow:0 6px 28px #07346730}
 .sticky-booking:hover{background:#eaf7ff}
 .closing .white:hover{background:#eaf7ff}
+
+/* Navy treatment scoped exclusively to the reviews section. */
+.reviews-band{background:var(--navy);color:#fff}
+.reviews-band .reviews-section{border-bottom-color:#ffffff26}
+.reviews-band .reviews-copy .eyebrow,
+.reviews-band .reviews-copy h2,
+.reviews-band .reviews-copy>p,
+.reviews-band .reviews-source,
+.reviews-band .reviews-source a{color:#fff}
+.reviews-band .review-carousel{background:#ffffff08;border-color:#ffffff30}
+.reviews-band .google-label{background:transparent;border-color:#ffffff45;color:#fff}
+.reviews-band .review-slide blockquote p,
+.reviews-band .review-author strong,
+.reviews-band .review-author div>span,
+.reviews-band .review-playback,
+.reviews-band .review-toggle{color:#fff}
+.reviews-band .review-avatar{background:#ffffff1c;color:#fff}
+.reviews-band .review-navigation{border-top-color:#ffffff30}
+.reviews-band .carousel-button{background:#fff;color:var(--navy);border-color:#fff}
+.reviews-band .carousel-button:hover{background:#eaf7ff}
+.reviews-band .carousel-dot:after{background:#ffffff55}
+.reviews-band .carousel-dot[aria-current=true]:after{background:#fff}
