@@ -170,3 +170,8 @@ body:has(.contact-dialog[open]){overflow:hidden}
 .site-tooltip[hidden]{display:none}
 @media(max-width:640px){.service-slide>.image-frame{min-height:0}.dialog-content{padding:36px 24px 28px}.dialog-content h2{font-size:27px}.dialog-content>.eyebrow{padding-right:24px;letter-spacing:1px}.dialog-actions{flex-direction:column}.location-copy>.copy-address{margin-left:auto;margin-right:auto}.toast{bottom:calc(16px + env(safe-area-inset-bottom,0px));gap:10px;padding:12px 12px 12px 18px;width:calc(100% - 32px)}.dialog-detail .copy-address{margin-left:auto;margin-right:auto}}
 @media(prefers-reduced-motion:reduce){.image-skeleton{animation:none;background:#e1edf5}}
+
+/* Compact copy following the client's marked layout. */
+.hero-copy>.clinic-info-link{display:flex;width:fit-content;margin-top:12px}
+.service-caption h3{margin-bottom:0}
+@media(max-width:640px){.hero-copy>.clinic-info-link{margin-left:auto;margin-right:auto}.service-caption{padding-top:24px;padding-bottom:24px}}
