@@ -130,3 +130,6 @@ footer{padding-bottom:30px}
 .hero-doctor{max-width:460px;margin-left:auto}
 .hero-doctor img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#eaf1f6}
 @media(max-width:640px){.hero-doctor{max-width:100%;margin-left:auto;margin-right:auto}.hero-doctor img{height:auto;aspect-ratio:4/5;object-fit:contain}}
+
+.service-playback{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px;color:var(--muted);font-size:13px;line-height:1.5}
+@media(max-width:640px){.service-playback{flex-direction:column;gap:0;margin-top:14px}.service-playback .review-toggle{padding:8px}}

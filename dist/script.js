@@ -5,9 +5,11 @@
   const status = document.querySelector('.carousel-status');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
-  function goTo(index) {
+  function goTo(index, manual = true) {
     const next = (index + slides.length) % slides.length;
-    track.scrollTo({ left: next * track.clientWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    status.setAttribute('aria-live', manual ? 'polite' : 'off');
+    const wraps = index < 0 || index >= slides.length;
+    track.scrollTo({ left: next * track.clientWidth, behavior: reducedMotion.matches || wraps ? 'instant' : 'smooth' });
   }
   function sync() {
     const index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
@@ -29,6 +31,32 @@
   new ResizeObserver(() => {
     track.scrollTo({ left: active * track.clientWidth, behavior: 'instant' });
   }).observe(track);
+  const serviceCarousel = document.querySelector('.service-carousel');
+  const serviceToggle = document.querySelector('[data-service-toggle]');
+  let servicePaused = reducedMotion.matches;
+  let serviceInView = false;
+  let serviceHovered = false;
+  let serviceTouching = false;
+  let serviceTimer;
+  function updateServiceTimer() {
+    clearInterval(serviceTimer);
+    if (!servicePaused && serviceInView && !serviceHovered && !serviceTouching && !document.hidden && !serviceCarousel.contains(document.activeElement)) {
+      serviceTimer = setInterval(() => goTo(active + 1, false), 5000);
+    }
+    serviceToggle.textContent = servicePaused ? 'Retomar carrossel' : 'Pausar carrossel';
+    serviceToggle.setAttribute('aria-pressed', String(servicePaused));
+  }
+  serviceToggle.addEventListener('click', () => { servicePaused = !servicePaused; updateServiceTimer(); });
+  serviceCarousel.addEventListener('mouseenter', () => { serviceHovered = true; updateServiceTimer(); });
+  serviceCarousel.addEventListener('mouseleave', () => { serviceHovered = false; updateServiceTimer(); });
+  serviceCarousel.addEventListener('focusin', updateServiceTimer);
+  serviceCarousel.addEventListener('focusout', () => setTimeout(updateServiceTimer, 0));
+  serviceCarousel.addEventListener('touchstart', () => { serviceTouching = true; updateServiceTimer(); }, { passive: true });
+  for (const eventName of ['touchend', 'touchcancel']) serviceCarousel.addEventListener(eventName, () => { serviceTouching = false; updateServiceTimer(); }, { passive: true });
+  document.addEventListener('visibilitychange', updateServiceTimer);
+  reducedMotion.addEventListener('change', () => { servicePaused = reducedMotion.matches; updateServiceTimer(); });
+  new IntersectionObserver(entries => { serviceInView = entries[0].isIntersecting; updateServiceTimer(); }, { threshold: 0.25 }).observe(serviceCarousel);
+  updateServiceTimer();
   const heroBooking = document.querySelector('.hero-copy .button');
   const stickyBooking = document.querySelector('#sticky-booking');
   new IntersectionObserver(entries => {
