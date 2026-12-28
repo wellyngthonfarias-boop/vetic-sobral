@@ -175,3 +175,27 @@ body:has(.contact-dialog[open]){overflow:hidden}
 .hero-copy>.clinic-info-link{display:flex;width:fit-content;margin-top:12px}
 .service-caption h3{margin-bottom:0}
 @media(max-width:640px){.hero-copy>.clinic-info-link{margin-left:auto;margin-right:auto}.service-caption{padding-top:24px;padding-bottom:24px}}
+
+/* Navy introduction with high-contrast white contact buttons. */
+.header-band,.hero-section{background:var(--navy);color:#fff}
+.header-band .header{border-bottom-color:#ffffff26}
+.header-band nav>a:not(.nav-contact){color:#fff}
+.header-band nav>a:not(.nav-contact):hover{color:#a5e4ff}
+.header-band .nav-contact{background:#fff;color:var(--navy);border-color:#fff}
+.header-band .nav-contact:hover{background:#eaf7ff}
+.hero-section .eyebrow{color:#a5e4ff}
+.hero-section h1{color:#fff}
+.hero-section h1 span{color:#8ddaff}
+.hero-copy>.primary{background:#fff;color:var(--navy);box-shadow:0 8px 28px #001a3826}
+.hero-copy>.primary:hover{background:#eaf7ff}
+.hero-copy>.clinic-info-link{color:#d4edff}
+.hero-copy>.clinic-info-link:hover{color:#fff}
+.hero-details{color:#d4e6f5;border-top-color:#ffffff2e}
+.hero-details a:last-child{color:#a5e4ff}
+.hero-details a:hover{color:#fff}
+.hero-section .care-note{color:var(--ink);border-color:#dcebf5;box-shadow:0 10px 35px #001a3833}
+.hero-section .hero-photo{box-shadow:0 22px 55px #001a3838}
+.hero-section .art-orbit{border-color:#8ddaff66}
+.sticky-booking{background:#fff;color:var(--navy);border-color:#b7d5e9;box-shadow:0 6px 28px #07346730}
+.sticky-booking:hover{background:#eaf7ff}
+.closing .white:hover{background:#eaf7ff}
