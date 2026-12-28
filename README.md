@@ -32,6 +32,10 @@ O conteúdo e a marca pertencem aos respectivos titulares. Nenhuma licença de r
 
 Horários fornecidos pelo proprietário: segunda a sexta, 08:00–18:00; sábado, 08:00–14:00; domingo fechado. Em feriados, orientar o visitante a confirmar o horário.
 
-O link das avaliações abre o perfil oficial no Google Maps. A página não mantém cópias de notas ou depoimentos.
+O carrossel apresenta uma seleção manual de avaliações públicas, com o nome dos autores e atribuição ao Google. A nota geral e o total de avaliações não são exibidos.
 
 As fotografias atuais são ilustrações geradas por IA e estão identificadas na página. Quando as fotos reais forem fornecidas e autorizadas, substituir o destaque inicial (`.hero-photo`) e as fotos correspondentes dos serviços. O destaque usa por enquanto `dist/assets/servico-consultas.jpg`.
+
+## Avaliações em carrossel
+
+O carrossel apresenta uma seleção de quatro avaliações reais consultadas no Google Maps em 28/12/2026. A fonte e os textos selecionados estão documentados em `reviews-source.json`. Os comentários avançam a cada 6,5 segundos quando o carrossel está visível; a reprodução pausa durante interação e respeita a preferência por movimento reduzido. A atualização do conteúdo das avaliações é manual.

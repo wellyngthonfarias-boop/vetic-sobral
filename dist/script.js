@@ -35,3 +35,55 @@
     stickyBooking.hidden = entries[0].boundingClientRect.bottom >= 0;
   }).observe(heroBooking);
 })();
+
+(() => {
+  const carousel = document.querySelector('.review-carousel');
+  if (!carousel) return;
+  const slides = [...carousel.querySelectorAll('.review-slide')];
+  const dots = [...carousel.querySelectorAll('[data-review-dot]')];
+  const toggle = carousel.querySelector('[data-review-toggle]');
+  const status = carousel.querySelector('.review-status');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let userPaused = motion.matches;
+  let inView = false;
+  let hovered = false;
+  let timer;
+  function updateTimer() {
+    clearInterval(timer);
+    const paused = userPaused || hovered || carousel.contains(document.activeElement) || !inView || document.hidden;
+    if (!paused) timer = setInterval(() => show(current + 1), 6500);
+    toggle.textContent = userPaused ? 'Retomar carrossel' : 'Pausar carrossel';
+    toggle.setAttribute('aria-pressed', String(userPaused));
+  }
+  function show(index, manual = false) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => { slide.hidden = i !== current; });
+    dots.forEach((dot, i) => i === current ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current'));
+    carousel.querySelector('.review-counter').textContent = `${current + 1} de ${slides.length}`;
+    if (manual) status.textContent = `Avaliação de ${slides[current].querySelector('strong').textContent}, ${current + 1} de ${slides.length}`;
+  }
+  carousel.querySelector('[data-review-prev]').addEventListener('click', () => { show(current - 1, true); updateTimer(); });
+  carousel.querySelector('[data-review-next]').addEventListener('click', () => { show(current + 1, true); updateTimer(); });
+  dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i, true); updateTimer(); }));
+  toggle.addEventListener('click', () => { userPaused = !userPaused; updateTimer(); });
+  carousel.addEventListener('mouseenter', () => { hovered = true; updateTimer(); });
+  carousel.addEventListener('mouseleave', () => { hovered = false; updateTimer(); });
+  carousel.addEventListener('focusin', updateTimer);
+  carousel.addEventListener('focusout', () => setTimeout(updateTimer, 0));
+  document.addEventListener('visibilitychange', updateTimer);
+  motion.addEventListener('change', () => { userPaused = motion.matches; updateTimer(); });
+  new IntersectionObserver(entries => { inView = entries[0].isIntersecting; updateTimer(); }, { threshold: 0.15 }).observe(carousel);
+  let touchStart;
+  carousel.addEventListener('touchstart', event => { touchStart = event.changedTouches[0]; clearInterval(timer); }, { passive: true });
+  carousel.addEventListener('touchend', event => {
+    if (!touchStart) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - touchStart.clientX;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - touchStart.clientY)) show(current + (dx < 0 ? 1 : -1), true);
+    touchStart = undefined;
+    updateTimer();
+  }, { passive: true });
+  carousel.addEventListener('touchcancel', () => { touchStart = undefined; updateTimer(); }, { passive: true });
+  updateTimer();
+})();
